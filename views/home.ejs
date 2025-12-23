@@ -1,0 +1,54 @@
+<%- include('./partials/cStart.ejs') %>
+
+<section class="gallery">
+
+  <div class="poster">
+    <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80" alt="CALL ME AO" />
+    <div class="poster-title">
+      <h3>CALL ME AO</h3>
+      <span>DRAMA</span>
+    </div>
+  </div>
+
+  <div class="poster">
+    <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80" alt="BIG BAD RED" />
+    <div class="poster-title">
+      <h3>BIG BAD RED</h3>
+      <span>THRILLER</span>
+    </div>
+  </div>
+
+  <div class="poster">
+    <img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=600&q=80" alt="HUECO MUNDO" />
+    <div class="poster-title">
+      <h3>HUECO MUNDO</h3>
+      <span>ART FILM</span>
+    </div>
+  </div>
+
+  <div class="poster">
+    <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=600&q=80" alt="MOSTRO ATOM" />
+    <div class="poster-title">
+      <h3>MOSTRO ATOM</h3>
+      <span>DOCUMENTARY</span>
+    </div>
+  </div>
+
+</section>
+
+<section class="gallery">
+  <% movies.map((movie)=> { %>
+    <div class="poster" onclick="window.location.href='/desc/<%= movie._id %>'">
+      <img 
+        src="<%= movie.file ? movie.file : 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80' %>"
+        alt="movieCover"
+      />
+      <div class="poster-title">
+        <h3 class="text-uppercase"><%= movie.name %></h3>
+        <span><%= movie.genre %></span>
+      </div>
+    </div>
+  <% }) %>
+</section>
+
+<%- include('./partials/cEnd.ejs') %>

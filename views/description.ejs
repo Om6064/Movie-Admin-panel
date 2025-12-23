@@ -1,0 +1,37 @@
+<%- include('./partials/start.ejs') %>
+
+<section class="movie-detail-section">
+  <div class="container">
+
+    <div class="movie-detail-card">
+
+      <!-- Poster -->
+      <div class="movie-poster">
+        <img src="/<%= movies.file %>" alt="<%= movies.name %>">
+      </div>
+
+      <!-- Info -->
+      <div class="movie-content">
+        <h1 class="movie-title"><%= movies.name %></h1>
+
+        <div class="movie-meta">
+          <span class="badge rating">⭐ <%= movies.rating %>/5</span>
+          <span class="badge genre"><%= movies.genre %></span>
+          <span class="badge date"><%= movies.date %></span>
+        </div>
+
+        <p class="movie-description">
+          <%= movies.desc %>
+        </p>
+
+        <a href="/admin" class="btn btn-outline-dark mt-3">
+          ← Back to Movies
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<%- include('./partials/end.ejs') %>

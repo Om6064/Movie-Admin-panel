@@ -1,0 +1,128 @@
+<%- include('./partials/start.ejs') %>
+
+<div class="main-panel">
+  <div class="content-wrapper">
+
+    <!-- Page Header -->
+    <div class="row mb-4">
+      <div class="col-12 d-flex justify-content-between align-items-center">
+        <div>
+          <h2 class="fw-bold mb-1">Edit Movie</h2>
+          <p class="text-muted mb-0">Update movie details</p>
+        </div>
+        <a href="/admin" class="btn btn-light">← Back</a>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body p-4">
+
+            <form action="/admin/edit-movie/<%= editMov._id %>" 
+                  method="post" 
+                  enctype="multipart/form-data">
+
+              <!-- Movie Name -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Movie Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="name"
+                  value="<%= editMov.name %>"
+                  required
+                />
+              </div>
+
+              <!-- Genre + Release Date -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Genre</label>
+                  <select class="form-control" name="genre" required>
+                    <option value="">Select Genre</option>
+                    <option value="Action" <%= editMov.genre=="Action" ? "selected" : "" %>>Action</option>
+                    <option value="Adventure" <%= editMov.genre=="Adventure" ? "selected" : "" %>>Adventure</option>
+                    <option value="Comedy" <%= editMov.genre=="Comedy" ? "selected" : "" %>>Comedy</option>
+                    <option value="Crime-Mystery" <%= editMov.genre=="Crime-Mystery" ? "selected" : "" %>>Crime & Mystery</option>
+                    <option value="Drama" <%= editMov.genre=="Drama" ? "selected" : "" %>>Drama</option>
+                    <option value="Horror" <%= editMov.genre=="Horror" ? "selected" : "" %>>Horror</option>
+                    <option value="Romance" <%= editMov.genre=="Romance" ? "selected" : "" %>>Romance</option>
+                    <option value="Sci-Fi" <%= editMov.genre=="Sci-Fi" ? "selected" : "" %>>Science Fiction</option>
+                    <option value="Thriller-Suspense" <%= editMov.genre=="Thriller-Suspense" ? "selected" : "" %>>Thriller & Suspense</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Release Date</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    name="date"
+                    value="<%= editMov.date %>"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Rating + Cover -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Rating</label>
+                  <select class="form-control" name="rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="1" <%= editMov.rating=="1" ? "selected" : "" %>>⭐ 1</option>
+                    <option value="2" <%= editMov.rating=="2" ? "selected" : "" %>>⭐ 2</option>
+                    <option value="3" <%= editMov.rating=="3" ? "selected" : "" %>>⭐ 3</option>
+                    <option value="4" <%= editMov.rating=="4" ? "selected" : "" %>>⭐ 4</option>
+                    <option value="5" <%= editMov.rating=="5" ? "selected" : "" %>>⭐ 5</option>
+                  </select>
+                </div>
+
+                <!-- File is OPTIONAL (important) -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Movie Cover</label>
+                  <input
+                    type="file"
+                    class="form-control"
+                    name="file"
+                    accept="image/*"
+                  />
+                  <small class="text-muted">Leave empty to keep existing image</small>
+                  <div class="mt-2">
+                    <img src="/<%= editMov.file %>" width="90" class="rounded shadow-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea
+                  class="form-control"
+                  name="desc"
+                  rows="6"
+                  required
+                ><%= editMov.desc %></textarea>
+              </div>
+
+              <!-- Buttons -->
+              <div class="d-flex justify-content-end gap-3">
+                <a href="/admin" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-primary px-4">
+                  Update Movie
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<%- include('./partials/end.ejs') %>
